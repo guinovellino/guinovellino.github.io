@@ -1,0 +1,420 @@
+/* --- VARIÁVEIS DE CORES (Edite aqui para mudar o estilo) --- */
+:root {
+    --primary-color: #0f172a;   /* Azul muito escuro (Profissional) */
+    --accent-color: #3b82f6;    /* Azul vibrante (Tech/Digital) */
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --white: #ffffff;
+    --bg-light: #f8fafc;
+    --transition: all 0.3s ease;
+}
+
+/* --- RESET BÁSICO --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* --- UTILITÁRIOS --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section { padding: 80px 0; }
+.bg-light { background-color: var(--bg-light); }
+.text-accent { color: var(--accent-color); }
+
+/* --- BOTÕES --- */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--white);
+    border: 2px solid var(--accent-color);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+    margin-left: 10px;
+}
+
+.btn-outline:hover {
+    background-color: var(--white);
+    color: var(--primary-color);
+}
+
+/* --- HEADER & NAV --- */
+.header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo span { color: var(--accent-color); }
+
+.navbar a {
+    margin-left: 20px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.navbar a:hover { color: var(--accent-color); }
+
+.btn-nav {
+    background-color: var(--accent-color);
+    padding: 8px 20px;
+    border-radius: 4px;
+}
+
+.btn-nav:hover { background-color: #2563eb; color: white !important; }
+
+.menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+/* --- HERO SECTION --- */
+.hero {
+    background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    height: 90vh; /* Altura da tela */
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-content { max-width: 800px; }
+
+.hero h4 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #cbd5e1;
+}
+
+.highlight { color: var(--accent-color); }
+
+/* --- SOBRE MIM --- */
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-img img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.about-text p { margin-bottom: 1rem; color: var(--text-light); }
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.skills-grid span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.skills-grid i { color: var(--accent-color); margin-right: 8px; }
+
+/* --- SERVIÇOS --- */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 { font-size: 2.2rem; margin-bottom: 10px; }
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    border-bottom: 3px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.icon-box {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.service-card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+.service-card p { color: var(--text-light); margin-bottom: 20px; font-size: 0.95rem; }
+
+.service-list li {
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+.service-list li::before {
+    content: "•";
+    color: var(--accent-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+}
+
+/* --- CTA SECTION --- */
+.cta-section {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 0;
+}
+
+.cta-section h2 { margin-bottom: 15px; }
+.cta-section p { margin-bottom: 30px; color: #cbd5e1; }
+
+/* --- FOOTER --- */
+.footer {
+    background-color: #020617; /* Ainda mais escuro que o primary */
+    color: #94a3b8;
+    padding-top: 60px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 40px;
+}
+
+.footer-col h3 { color: var(--white); margin-bottom: 15px; }
+.footer-col h4 { color: var(--white); margin-bottom: 15px; }
+
+.social-links a {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: var(--transition);
+}
+
+.social-links a:hover { color: var(--accent-color); }
+
+.footer-col p i { margin-right: 10px; width: 20px; text-align: center; }
+
+.footer-bottom {
+    background-color: #000;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.85rem;
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 768px) {
+    .navbar { display: none; } /* Simplificado para o exemplo, ideal seria JS para toggle */
+    .menu-toggle { display: block; }
+    
+    .hero h1 { font-size: 2rem; }
+    .about-container { grid-template-columns: 1fr; }
+    .footer-content { grid-template-columns: 1fr; }
+    
+    .btn-outline { margin-left: 0; margin-top: 10px; display: block; }
+}
+
+/*Logo*/
+
+.nav-logo-img {
+    height: 60px; /* Define a altura fixa. A largura se ajusta automaticamente */
+    width: auto;  /* Mantém a proporção da imagem */
+    display: block; /* Remove espaços extras abaixo da imagem */
+    object-fit: contain; /* Garante que a imagem caiba no espaço sem cortar */
+}
+
+.logo-link {
+    display: flex;
+    align-items: center; /* Centraliza a logo verticalmente na barra */
+    text-decoration: none;
+}
+
+/* Ajuste opcional para a barra de navegação se acomodar à imagem */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 0; /* Um pouco de espaço em cima e embaixo */
+}
+
+/* Container que limita a visão. Esconde o que está fora da tela */
+.tech-carousel-container {
+    width: 100%;
+    overflow: hidden; /* Essencial */
+    padding: 40px 0;
+    background-color: #f8f9fa; /* Cor de fundo opcional */
+    white-space: nowrap; /* Impede que os ícones quebrem de linha */
+    position: relative;
+}
+
+/* A trilha que contém todos os itens (originais + duplicados) */
+.tech-track {
+    display: inline-block;
+    /* A mágica acontece aqui: move da esquerda para a direita */
+    animation: scroll-infinite 30s linear infinite;
+}
+
+/* Estilo de cada item individual */
+.tech-item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;  /* Largura fixa para cada item */
+    height: 100px;
+    margin: 0 15px; /* Espaço entre os itens */
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    color: #555;
+    /* O vertical-align ajuda a manter tudo na mesma linha */
+    vertical-align: top; 
+}
+
+/* Estilo dos ícones dentro dos itens */
+.tech-item i {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #007bff; /* Cor de destaque dos ícones (ex: azul) */
+}
+
+/* Estilo do texto abaixo do ícone */
+.tech-item span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* A ANIMAÇÃO */
+@keyframes scroll-infinite {
+    0% {
+        /* Começa na posição inicial */
+        transform: translateX(0);
+    }
+    100% {
+        /* Move para a esquerda exatamente metade da largura total da trilha */
+        /* Como duplicamos os itens, 50% é o ponto exato onde o loop reinicia */
+        transform: translateX(-50%);
+    }
+}
+
+/* Opcional: Pausar a animação quando passar o mouse por cima */
+.tech-track:hover {
+    animation-play-state: paused;
+}
+
+
+
+/* --- Início do Código para Foto de Perfil --- */
+
+/* 1. Tenta remover a moldura branca */
+.about-img {
+    background-color: transparent !important; /* Garante fundo transparente */
+    box-shadow: none !important; /* Remove qualquer sombra que pareça uma caixa */
+    border: none !important; /* Remove bordas */
+}
+
+/* Garante que a imagem também não tenha estilos de moldura */
+.about-img img {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    /* Aplica a animação de flutuar */
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 2. Define a animação de "flutuar" (subir e descer) */
+@keyframes float {
+    0% {
+        /* Posição inicial */
+        transform: translateY(0px);
+    }
+    50% {
+        /* Move 20px para cima na metade do tempo */
+        transform: translateY(-20px); 
+    }
+    100% {
+        /* Volta para a posição inicial */
+        transform: translateY(0px);
+    }
+}
+
+/* --- Fim do Código para Foto de Perfil --- */
